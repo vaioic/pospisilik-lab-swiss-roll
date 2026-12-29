@@ -16,11 +16,11 @@ fn = "30239_Ki67_267466.tif"
 
 target = sk.io.imread("../data/HETS_CR_HFD_LAC/30239_Ki67_267466.ome.tif")
 # target = sk.io.imread("../data/2026-06-08 Downsampled/259591_Ki67.tif")
-target = target[::2, ::2, ...]
+target = target[::4, ::4, ...]
 
 moving = sk.io.imread("../data/HETS_CR_HFD_LAC/30239_H3K9me3_267412.ome.tif")
 # moving = sk.io.imread("../data/2026-06-08 Downsampled/259590_H3K9me3.tif")
-moving = moving[::2, ::2, ...]
+moving = moving[::4, ::4, ...]
 
 moving = register.match_size(target, moving)
 
